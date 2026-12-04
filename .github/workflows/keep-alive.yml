@@ -1,0 +1,40 @@
+# Render 무료 플랜은 15분 동안 요청이 없으면 서버를 재운다(다음 접속 때 깨어나는 데 수십 초 걸림).
+# 10분마다 헬스체크 주소(/state/)를 호출해서 서버가 잠들지 않게 한다.
+#
+# - 예약 실행(schedule)은 기본 브랜치(main)에 있는 이 파일로만 동작한다.
+# - GitHub 사정으로 예약 실행이 몇 분 늦어질 수 있다. 정각(:00)은 붐벼서 4분, 14분 … 에 실행한다.
+# - 저장소에 60일 동안 활동이 없으면 GitHub가 예약 실행을 자동으로 끈다. 그때는 Actions 탭에서 다시 켜면 된다.
+# - Actions 탭에서 "Run workflow" 버튼으로 바로 실행할 수도 있다.
+name: Render keep-alive
+
+on:
+  schedule:
+    - cron: "4-59/10 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: render-keep-alive
+  cancel-in-progress: false
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      HEALTH_URL: https://django-danggeun-market-vwl5.onrender.com/state/
+    steps:
+      - name: Ping health check
+        run: |
+          # 잠든 서버가 깨어나는 데 최대 1분 정도 걸릴 수 있어서 넉넉히 기다리고 재시도한다
+          for attempt in 1 2 3; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 90 "$HEALTH_URL" || echo "000")
+            echo "attempt $attempt: HTTP $code"
+            if [ "$code" = "200" ]; then
+              exit 0
+            fi
+            sleep 20
+          done
+          echo "::error::헬스체크 실패 ($HEALTH_URL)"
+          exit 1
