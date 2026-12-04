@@ -6,6 +6,7 @@
 | 제출자 | 학번: 2605111001 / 이름: 김민규 |
 | 완성일 | 2026-11-24 |
 | 저장소 | https://github.com/oceanstarlight/Django_danggeun_market |
+| 서비스 주소 (Render) | https://django-danggeun-market-vwl5.onrender.com |
 | 분석 기준 | git HEAD `ee841ef` (중간 버전) |
 
 > 세부 근거(코드 행 번호·상세 설명)는 [중간 보고서 상세판](report.md)에 있다.
