@@ -1,4 +1,4 @@
-# 기말 보고서 (요약본) — 폴리마켓: 리팩토링 · 기능 확장 · AI 4종
+# 기말 보고서 — 폴리마켓: 리팩토링 · 기능 확장 · AI 4종
 
 | 항목 | 내용 |
 |---|---|
@@ -8,7 +8,7 @@
 | 저장소 | https://github.com/oceanstarlight/Django_danggeun_market |
 | 분석 기준 | git HEAD `9ac08b6` |
 
-> 이 문서는 [기말 보고서 상세판](report.md)의 요약본이다. 화면 캡처는 데모 데이터(`python manage.py seed_demo`)로 앱을 실행해 촬영했다.
+> 세부 근거(코드 행 번호·상세 설명)는 [기말 보고서 상세판](report.md)에 있다. 화면 캡처는 데모 데이터(`python manage.py seed_demo`)로 앱을 실행해 촬영했다.
 
 ---
 
