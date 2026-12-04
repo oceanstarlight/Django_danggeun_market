@@ -485,6 +485,7 @@ python manage.py migrate
 - 운영 이미지는 항상 Supabase Storage(`SUPABASE_BUCKET`, 기본 `product-images`)에 저장됩니다.
 - Render 환경 변수에 `SECRET_KEY`, `DB_*`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, (AI 사용 시) `GEMINI_API_KEY` 를 등록하세요. 자세한 내용은 [환경 변수](#-환경-변수) 표를 참고하세요.
 - 채널 레이어가 `InMemoryChannelLayer` 이므로 **단일 인스턴스**로 운영합니다.
+- Render 무료 플랜은 15분 동안 요청이 없으면 서버가 잠듭니다. GitHub Actions 워크플로 `.github/workflows/keep-alive.yml` 이 10분마다 `/state/` 와 홈(`/`, DB 조회)을 호출해 서버를 깨어 있게 하고 Supabase 무료 프로젝트가 일시정지되지 않게 합니다. (main 브랜치에 있어야 동작하며, 저장소에 60일 동안 활동이 없으면 GitHub가 예약 실행을 끄므로 Actions 탭에서 다시 켜 주세요)
 
 ### ✅ 기존 운영 DB에 그대로 배포 가능 (초기화 불필요)
 
