@@ -23,18 +23,27 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
-      HEALTH_URL: https://django-danggeun-market-vwl5.onrender.com/state/
+      BASE_URL: https://django-danggeun-market-vwl5.onrender.com
     steps:
-      - name: Ping health check
+      - name: Wake Render (/state/, DB 안 씀)
         run: |
           # 잠든 서버가 깨어나는 데 최대 1분 정도 걸릴 수 있어서 넉넉히 기다리고 재시도한다
           for attempt in 1 2 3; do
-            code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 90 "$HEALTH_URL" || echo "000")
+            code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 90 "$BASE_URL/state/" || echo "000")
             echo "attempt $attempt: HTTP $code"
             if [ "$code" = "200" ]; then
               exit 0
             fi
             sleep 20
           done
-          echo "::error::헬스체크 실패 ($HEALTH_URL)"
+          echo "::error::헬스체크 실패 ($BASE_URL/state/)"
           exit 1
+      - name: Touch DB (홈 화면, Supabase 무료 프로젝트 일시정지 방지)
+        run: |
+          # 홈은 상품 목록을 DB 에서 읽는다. 500 이면 DB 연결 문제일 가능성이 크다.
+          code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 60 "$BASE_URL/" || echo "000")
+          echo "home: HTTP $code"
+          if [ "$code" != "200" ]; then
+            echo "::error::홈 화면 HTTP $code — Render 로그와 Supabase 프로젝트 상태(일시정지 여부)를 확인하세요"
+            exit 1
+          fi

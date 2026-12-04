@@ -130,5 +130,8 @@ LOGGING = {
     "handlers": {"console": {"class": "logging.StreamHandler"}},
     "loggers": {
         "apps": {"handlers": ["console"], "level": os.getenv("APP_LOG_LEVEL", "INFO")},
+        # 500 오류의 traceback 을 콘솔(Render 로그)에 남긴다.
+        # (Django 기본 설정은 DEBUG=False 일 때 이 오류를 관리자 메일로만 보내서 로그에 원인이 안 보인다)
+        "django.request": {"handlers": ["console"], "level": "ERROR", "propagate": False},
     },
 }
